@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velammal Institute - Computer Training for School Students</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: hsl(217, 91%, 38%);
+      --primary-foreground: hsl(0, 0%, 100%);
+      --secondary: hsl(181, 65%, 31%);
+      --secondary-foreground: hsl(0, 0%, 100%);
+      --accent: hsl(38, 92%, 50%);
+      --accent-foreground: hsl(217, 33%, 17%);
+      --background: hsl(0, 0%, 100%);
+      --foreground: hsl(217, 33%, 17%);
+      --muted: hsl(210, 40%, 96%);
+      --muted-foreground: hsl(215, 16%, 47%);
+      --border: hsl(214, 32%, 91%);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      background: transparent;
+    }
+
+    nav.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--foreground);
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--foreground);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--foreground);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 8rem 0 4rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-weight: bold;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+
+    /* Section Styles */
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 3rem;
+      color: var(--foreground);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.25rem;
+      color: var(--muted-foreground);
+      max-width: 800px;
+      margin: 0 auto 3rem;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 1.125rem;
+      color: var(--muted-foreground);
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .about-text span {
+      color: var(--foreground);
+      font-weight: 600;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 0.75rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .badge {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--accent);
+      color: var(--accent-foreground);
+      padding: 1.5rem 2rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .badge p:first-child {
+      font-size: 1.875rem;
+      font-weight: bold;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+
+    .card:hover {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border-color: var(--secondary);
+      transform: translateY(-5px);
+    }
+
+    .card-icon {
+      width: 4rem;
+      height: 4rem;
+      background: rgba(33, 93, 184, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      transition: all 0.3s;
+    }
+
+    .card:hover .card-icon {
+      background: var(--primary);
+      transform: scale(1.1);
+    }
+
+    .card-icon svg {
+      width: 2rem;
+      height: 2rem;
+      stroke: var(--primary);
+      transition: all 0.3s;
+    }
+
+    .card:hover .card-icon svg {
+      stroke: white;
+    }
+
+    .card h3 {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      color: var(--foreground);
+    }
+
+    .card p {
+      text-align: center;
+      color: var(--muted-foreground);
+    }
+
+    /* Course Cards */
+    /* Course Cards */
+    .course-card {
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-card:hover {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
+
+    .course-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: white;
+    }
+
+    .course-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--foreground);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .course-price {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .course-btn-wrapper {
+      margin-top: auto;
+    }
+
+    .course-header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .course-header h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .course-body {
+      padding: 1.5rem;
+    }
+
+    .course-price {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .course-features {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .course-features li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .course-features li:last-child {
+      border-bottom: none;
+    }
+
+    /* Payment Section */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .payment-card {
+      background: rgba(210, 240, 255, 0.3);
+      border: 2px solid rgba(33, 93, 184, 0.2);
+      border-radius: 0.75rem;
+      padding: 2rem;
+    }
+
+    .payment-steps {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .payment-step {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .step-number {
+      width: 2rem;
+      height: 2rem;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .payment-example {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: rgba(255, 193, 7, 0.1);
+      border-radius: 0.5rem;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-card {
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      width: 3rem;
+      height: 3rem;
+      background: rgba(33, 93, 184, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      stroke: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--foreground);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid var(--border);
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      padding: 3rem 0 1.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 2rem;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .about-grid,
+      .payment-grid,
+      .contact-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .badge {
+        bottom: 1rem;
+        right: 1rem;
+      }
+    }
+
+    .bg-muted {
+      background: var(--muted);
+    }
+
+    .gradient-bg {
+      background: linear-gradient(180deg, var(--background), var(--muted));
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-content">
+        <div class="logo">
+          <img src="logo.jpg" height="30px" width="80px">
+          <span>Velammal Training Institute</span>
+        </div>
+
+        <div class="nav-links">
+          <a onclick="scrollToSection('about')">About</a>
+          <a onclick="scrollToSection('courses')">Courses</a>
+          <a onclick="scrollToSection('why-us')">Why Us</a>
+          <a onclick="scrollToSection('contact')">Contact</a>
+          <button class="btn" onclick="scrollToSection('contact')">Enroll Now</button>
+        </div>
+
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+          <span id="menu-icon">☰</span>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu">
+        <a onclick="scrollToSection('about')">About</a>
+        <a onclick="scrollToSection('courses')">Courses</a>
+        <a onclick="scrollToSection('why-us')">Why Us</a>
+        <a onclick="scrollToSection('contact')">Contact</a>
+        <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Learn Computer Skills That Matter</h1>
+      <p>Affordable, hands-on training for school students in Kundrathur</p>
+      <button class="btn" onclick="scrollToSection('courses')" style="font-size: 1.125rem; padding: 1rem 2rem;">
+        Explore Courses
+      </button>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="gradient-bg">
+    <div class="container">
+      <h2 class="section-title">About Velammal Institute</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Since <span>2023</span>, Velammal Institute has been dedicated to making premium computer and hardware
+            skills training accessible to school students across Tamil Nadu. Our mission is simple: empower every
+            student with practical, industry-relevant skills at an affordable cost.
+          </p>
+          <p>
+            Unlike online courses, we believe in the power of <span>on-site, hands-on learning</span>. Our experienced
+            instructors guide students through real-world projects in computer programming, hardware, robotics, data
+            analytics, and full-stack development.
+          </p>
+          <p>
+            Located in <span>Kundrathur</span>, we've trained hundreds of students who have gone on to excel in their
+            academic and professional careers. Join us and discover the difference practical learning makes.
+          </p>
+        </div>
+        <div class="about-image">
+          <img src="logo.jpg" alt="Velammal Institute Building">
+          <div class="badge">
+            <p>2+ Years</p>
+            <p style="font-size: 0.875rem;">of Excellence</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <!-- Courses Section -->
+  <section id="courses">
+    <div class="container">
+      <h2 class="section-title">Our Courses</h2>
+      <p class="section-subtitle">Choose from our range of practical, industry-focused courses designed for school
+        students</p>
+
+      <div class="card-grid">
+        <!-- MS Office -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/microsoft-office-2019.png" alt="MS Office"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">MS Office</h3>
+            <div class="course-price">₹3,500</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- C, C++ -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/c-plus-plus-logo.png" alt="C++"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">C, C++</h3>
+            <div class="course-price">₹5,000</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Python -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/python.png" alt="Python"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Python</h3>
+            <div class="course-price">₹6,000</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Java -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/java-coffee-cup-logo.png" alt="Java"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Java</h3>
+            <div class="course-price">₹12,500</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SQL -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/mysql-logo.png" alt="SQL"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">SQL</h3>
+            <div class="course-price">₹5,000</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Basic -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/visual-studio.png" alt="Visual Basic"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Visual Basic (VB)</h3>
+            <div class="course-price">₹5,000</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MongoDB -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/mongodb.png" alt="MongoDB"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">MongoDB</h3>
+            <div class="course-price">₹6,000</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- R Programming -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/r-project.png" alt="R Programming"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">R Programming</h3>
+            <div class="course-price">₹6,000</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Robotics -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/robot-2.png" alt="Robotics"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Robotics</h3>
+            <div class="course-price">₹5,000</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arduino -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/arduino.png" alt="Arduino"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Arduino</h3>
+            <div class="course-price">₹5,000</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Raspberry Pi -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/raspberry-pi.png" alt="Raspberry Pi"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Raspberry Pi</h3>
+            <div class="course-price">₹5,000</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Internet of Things -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/internet-of-things.png" alt="IoT"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Internet of Things (IoT)</h3>
+            <div class="course-price">₹12,500</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hardware & Networking -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/server.png" alt="Hardware & Networking"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Hardware & Networking</h3>
+            <div class="course-price">₹12,500</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CCNA -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/cisco.png" alt="CCNA"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">CCNA</h3>
+            <div class="course-price">₹12,500</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Advanced Excel -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/ms-excel.png" alt="Advanced Excel"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Advanced Excel</h3>
+            <div class="course-price">₹6,000</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Power BI -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/power-bi.png" alt="Power BI"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Power BI</h3>
+            <div class="course-price">₹5,000</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tableau -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/tableau-software.png" alt="Tableau"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Tableau</h3>
+            <div class="course-price">₹5,000</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Analytics -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/analytics.png" alt="Data Analytics"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Data Analytics</h3>
+            <div class="course-price">₹15,000</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/javascript.png" alt="JavaScript"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">JavaScript</h3>
+            <div class="course-price">₹5,000</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MERN Stack -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://img.icons8.com/color/200/react-native.png" alt="MERN Stack"
+              style="width: 120px; height: 120px; object-fit: contain;">
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">MERN Stack Development</h3>
+            <div class="course-price">Contact Us</div>
+            <div class="course-btn-wrapper">
+              <button class="btn" onclick="scrollToSection('contact')" style="width: 100%;">Inquire Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Section -->
+  <section class="bg-muted">
+    <div class="container">
+      <div class="payment-grid">
+        <div>
+          <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">Flexible Payment Options</h2>
+          <p style="font-size: 1.125rem; color: var(--muted-foreground); margin-bottom: 2rem; line-height: 1.8;">
+            We understand that affordability is important. That's why we offer flexible weekly EMI payment plans for all
+            our courses.
+          </p>
+
+          <div class="payment-card">
+            <h3 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1.5rem;">How Weekly EMI Works</h3>
+            <ul class="payment-steps">
+              <li class="payment-step">
+                <div class="step-number">1</div>
+                <div>
+                  <p style="font-weight: 600; margin-bottom: 0.25rem;">Choose Your Course</p>
+                  <p style="font-size: 0.875rem; color: var(--muted-foreground);">Select from our wide range of
+                    technical courses</p>
+                </div>
+              </li>
+              <li class="payment-step">
+                <div class="step-number">2</div>
+                <div>
+                  <p style="font-weight: 600; margin-bottom: 0.25rem;">Pay Weekly</p>
+                  <p style="font-size: 0.875rem; color: var(--muted-foreground);">Divide the total fee into 4 weekly
+                    installments</p>
+                </div>
+              </li>
+              <li class="payment-step">
+                <div class="step-number">3</div>
+                <div>
+                  <p style="font-weight: 600; margin-bottom: 0.25rem;">Start Learning</p>
+                  <p style="font-size: 0.875rem; color: var(--muted-foreground);">Begin your practical training
+                    immediately</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="payment-example">
+              <p style="font-weight: 600; margin-bottom: 0.5rem; font-size: 0.875rem;">Example:</p>
+              <p style="font-size: 0.875rem; color: var(--muted-foreground);">
+                MS-Office Course: Total ₹3,500 = <span style="font-weight: 600; color: var(--foreground);">₹875/week for
+                  4 weeks</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div style="position: relative;">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800" alt="Students learning"
+            style="width: 100%; border-radius: 0.75rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);">
+          <div
+            style="position: absolute; top: -1.5rem; right: -1.5rem; background: var(--secondary); color: white; padding: 1.5rem; border-radius: 0.75rem; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);">
+            <p style="font-size: 1.5rem; font-weight: bold; margin-bottom: 0.25rem;">No Hidden Fees</p>
+            <p style="font-size: 0.875rem;">What you see is what you pay</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section id="why-us" class="gradient-bg">
+    <div class="container">
+      <h2 class="section-title">Why Choose Velammal Institute</h2>
+      <p class="section-subtitle">We are committed to making quality technical education accessible and affordable for
+        every student.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <h3>Affordable Pricing</h3>
+          <p>Student-friendly fees with flexible weekly EMI payment options that fit your budget.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+              </path>
+            </svg>
+          </div>
+          <h3>Hands-On Learning</h3>
+          <p>Practical, on-site training with real equipment and projects, not just theory.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </div>
+          <h3>School Student Focused</h3>
+          <p>Curriculum designed specifically for school students to build future-ready skills.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <h3>Expert Instructors</h3>
+          <p>Learn from experienced professionals who are passionate about teaching.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <h3>Weekly Payment Plan</h3>
+          <p>Pay in convenient weekly installments instead of lump-sum amounts.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="8" r="7"></circle>
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+            </svg>
+          </div>
+          <h3>Industry-Relevant Skills</h3>
+          <p>Gain practical skills that are in high demand in today's job market.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="bg-muted">
+    <div class="container">
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-subtitle">Ready to start your learning journey? Contact us today or visit our campus.</p>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1.5rem;">Contact Information</h3>
+
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                </path>
+              </svg>
+            </div>
+            <div>
+              <p style="font-weight: 600; margin-bottom: 0.25rem;">Phone</p>
+              <a href="tel:7094017117" style="color: var(--muted-foreground); text-decoration: none;">7094017117</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <div>
+              <p style="font-weight: 600; margin-bottom: 0.25rem;">Email</p>
+              <a href="mailto:velammaltraininginstitute@gmail.com"
+                style="color: var(--muted-foreground); text-decoration: none; word-break: break-all;">velammaltraininginstitute@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div>
+              <p style="font-weight: 600; margin-bottom: 0.25rem;">Location</p>
+              <p style="color: var(--muted-foreground);">
+                Kundrathur, Tamil Nadu<br>
+                Pin Code: 600069
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="border: 2px solid var(--border);">
+          <h3 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1.5rem;">Send us a Message</h3>
+          <form id="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+            </div>
+            <div class="form-group">
+              <label for="course">Course Interested</label>
+              <input type="text" id="course" name="course" placeholder="Which course are you interested in?" required>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Any questions or additional information?"></textarea>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;" id="submit-btn">Submit Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom: 1rem;">
+            <div class="logo-icon" style="background: var(--accent);">V</div>
+            <span>Velammal Training Institute</span>
+          </div>
+          <p style="color: rgba(255, 255, 255, 0.8);">
+            Empowering students with practical technical skills since 2023.
+          </p>
+        </div>
+
+        <div>
+          <h3 style="font-size: 1.125rem; font-weight: bold; margin-bottom: 1rem;">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a onclick="scrollToSection('about')">About Us</a></li>
+            <li><a onclick="scrollToSection('courses')">Courses</a></li>
+            <li><a onclick="scrollToSection('why-us')">Why Choose Us</a></li>
+            <li><a onclick="scrollToSection('contact')">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="font-size: 1.125rem; font-weight: bold; margin-bottom: 1rem;">Contact</h3>
+          <ul class="footer-links" style="color: rgba(255, 255, 255, 0.8);">
+            <li>Phone: 7094017117</li>
+            <li style="word-break: break-all;">Email: velammaltraininginstitute@gmail.com</li>
+            <li>Kundrathur, Tamil Nadu - 600069</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Velammal Institute. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function () {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 20) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+
+      if (mobileMenu.classList.contains('active')) {
+        mobileMenu.classList.remove('active');
+        menuIcon.textContent = '☰';
+      } else {
+        mobileMenu.classList.add('active');
+        menuIcon.textContent = '✕';
+      }
+    }
+
+    // Smooth scroll to section
+    function scrollToSection(id) {
+      const element = document.getElementById(id);
+      if (element) {
+        const offset = 80;
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+
+        // Close mobile menu if open
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        if (mobileMenu.classList.contains('active')) {
+          mobileMenu.classList.remove('active');
+          menuIcon.textContent = '☰';
+        }
+      }
+    }
+
+    // Form submission
+    // Form submission
+    function handleSubmit(event) {
+      event.preventDefault();
+
+      // Get form data
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const course = document.getElementById('course').value;
+      const message = document.getElementById('message').value;
+
+      // Create email subject and body
+      const subject = encodeURIComponent('Course Inquiry from ' + name);
+      const body = encodeURIComponent(
+        `Hello Velammal Training Institute,\n\n` +
+        `I'm a student interested in doing courses at Velammal Training Institute.\n\n` +
+        `My Details:\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `Course Interested: ${course}\n\n` +
+        `Message:\n${message || 'N/A'}\n\n` +
+        `Please contact me for more information.\n\n` +
+        `Thank you!`
+      );
+
+      // Create Gmail compose URL
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=velammaltraininginstitute@gmail.com&su=${subject}&body=${body}`;
+
+      // Open Gmail in new tab
+      window.open(gmailUrl, '_blank');
+    }
+
+
+
+    // In production, replace the setTimeout above with actual API call:
+    /*
+    fetch('YOUR_API_ENDPOINT', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData)
+    })
+    .then(response => response.json())
+    .then(data => {
+      alert('Thank you! We will contact you soon.');
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Inquiry';
+    })
+    .catch(error => {
+      alert('Failed to send inquiry. Please try again.');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Inquiry';
+    });
+    */
+  </script>
+</body>
+
+</html>
